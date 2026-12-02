@@ -193,3 +193,65 @@
   }
   requestAnimationFrame(frame);
 })();
+
+// CEO portrait rendered as gold dust: particles gather from rising dust into the face, then glitter
+(function(){
+  "use strict";
+  var box=document.querySelector(".portrait.has-img");if(!box) return;
+  if(!document.createElement("canvas").getContext) return;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var src=new Image();src.src="assets/img/ceo-dust.png";
+  src.onload=function(){
+    var SW=src.width,SH=src.height,t=document.createElement("canvas");t.width=SW;t.height=SH;
+    var tc=t.getContext("2d");tc.drawImage(src,0,0);var d=tc.getImageData(0,0,SW,SH).data;
+    // gold-toned base image (keeps the face recognisable under the dust)
+    var base=document.createElement("canvas");base.width=SW;base.height=SH;var bc=base.getContext("2d"),bd=bc.createImageData(SW,SH);
+    function gold(L){return [40+215*Math.min(1,L*1.2)|0,26+200*L|0,6+130*Math.pow(L,1.6)|0]}
+    for(var k=0;k<SW*SH*4;k+=4){var c0=gold(d[k]/255);bd.data[k]=c0[0];bd.data[k+1]=c0[1];bd.data[k+2]=c0[2];bd.data[k+3]=d[k+3]}
+    bc.putImageData(bd,0,0);
+    var cv=document.createElement("canvas");cv.className="dust-portrait";cv.setAttribute("aria-hidden","true");box.appendChild(cv);box.classList.add("dust-on");
+    var ctx=cv.getContext("2d"),still=document.createElement("canvas"),sc=still.getContext("2d");
+    var W,H,dpr,P=[],free=[],t0=0,phase=0,GATHER=2800,FADE=1400;
+    function build(){
+      dpr=Math.min(window.devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;
+      cv.width=still.width=W*dpr;cv.height=still.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);sc.setTransform(dpr,0,0,dpr,0,0);
+      P=[];var step=W<340?1.5:1.2,sx=SW/W*step,sy=SH/H*step;
+      for(var y=0;y<SH;y+=sy)for(var x=0;x<SW;x+=sx){
+        var i=((y|0)*SW+(x|0))*4,a=d[i+3]/255;if(a<.3||Math.random()>.5+a*.5)continue;
+        var tx=x/SW*W,ty=y/SH*H,L=d[i]/255,c=gold(Math.min(1,L*(.72+Math.random()*.56)));
+        P.push({tx:tx,ty:ty,sx:tx+(Math.random()-.5)*W*.7,sy:H+20+Math.random()*H*.7,L:L,c:"rgb("+c[0]+","+c[1]+","+c[2]+")",
+          r:step*(.8+Math.random()*.5),dl:Math.random()*.35+(1-ty/H)*.3,ph:Math.random()*6.28});
+      }
+      // static layer: base + resting dust
+      sc.clearRect(0,0,W,H);sc.globalAlpha=.42;sc.drawImage(base,0,0,W,H);sc.globalAlpha=.92;
+      for(var j=0;j<P.length;j++){var p=P[j];sc.fillStyle=p.c;sc.fillRect(p.tx-p.r/2,p.ty-p.r/2,p.r,p.r)}sc.globalAlpha=1;
+    }
+    function ease(x){return x<0?0:x>1?1:1-Math.pow(1-x,3)}
+    function frame(now){
+      if(!t0)t0=now;var el=reduce?1e9:now-t0;ctx.clearRect(0,0,W,H);
+      if(el<GATHER+FADE){ // gathering
+        var g=el/GATHER;
+        for(var i=0;i<P.length;i++){var p=P[i],e=ease((g-p.dl)/(1-.65));
+          ctx.globalAlpha=.35+.65*e;ctx.fillStyle=p.c;ctx.fillRect(p.sx+(p.tx-p.sx)*e-p.r/2,p.sy+(p.ty-p.sy)*e-p.r/2,p.r,p.r)}
+        var f=Math.max(0,(el-GATHER)/FADE);if(f>0){ctx.globalAlpha=f;ctx.drawImage(still,0,0,W,H)}ctx.globalAlpha=1;
+      } else ctx.drawImage(still,0,0,W,H);
+      // glitter: a few hundred grains pulse and flash
+      if(el>GATHER*.6){
+        ctx.globalCompositeOperation="lighter";var n=Math.min(520,P.length),s=now/1000;
+        for(var q=0;q<n;q++){var p2=P[(q*7919)%P.length];if(p2.L<.35)continue;var w=Math.sin(s*2.2+p2.ph*3+q);if(w<.6)continue;
+          var a=(w-.6)/.4;ctx.globalAlpha=a*.9;ctx.fillStyle="#fff6d8";var rr=p2.r*(1+a*1.2);ctx.fillRect(p2.tx-rr/2,p2.ty-rr/2,rr,rr);
+          if(a>.96&&q%5===0){ctx.globalAlpha=a*.7;ctx.fillRect(p2.tx-rr*4,p2.ty-.4,rr*8,.8);ctx.fillRect(p2.tx-.4,p2.ty-rr*4,.8,rr*8)}}
+        // loose dust rising off like mist
+        if(free.length<70&&Math.random()<.5){var o=P[(Math.random()*P.length)|0];free.push({x:o.tx,y:o.ty,vx:(Math.random()-.5)*.3,vy:-(.25+Math.random()*.5),l:0,m:90+Math.random()*90,r:.6+Math.random()*1.2})}
+        for(var j=free.length-1;j>=0;j--){var fr=free[j];fr.l++;fr.x+=fr.vx;fr.y+=fr.vy;fr.vx+=(Math.random()-.5)*.05;var k2=fr.l/fr.m;if(k2>=1){free.splice(j,1);continue}
+          ctx.globalAlpha=(1-k2)*.7;ctx.fillStyle="#ffe7a8";ctx.beginPath();ctx.arc(fr.x,fr.y,fr.r,0,6.283);ctx.fill()}
+        ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+      }
+      if(!reduce)requestAnimationFrame(frame);
+    }
+    build();
+    var started=false;function go(){if(started)return;started=true;requestAnimationFrame(frame)}
+    if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();go()}},{threshold:.25});io.observe(box)}else go();
+    var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(Math.abs(box.clientWidth-W)>2){build();t0=-1e9}},200)});
+  };
+})();

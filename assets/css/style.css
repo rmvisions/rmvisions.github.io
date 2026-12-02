@@ -406,3 +406,7 @@ body.nav-open .header-dust{opacity:0}
 .ceo-sign .n .en{font-family:var(--serif);font-size:16px;color:var(--gold);letter-spacing:.12em;margin-left:10px}
 .portrait.has-img{aspect-ratio:auto;display:block;height:auto}
 .portrait.has-img img{height:auto;object-fit:initial;display:block}
+.portrait.dust-on{background:radial-gradient(120% 90% at 55% 35%,#1a2740 0%,#070b14 70%)}
+.portrait.dust-on img{opacity:0}
+.dust-portrait{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.portrait.has-img::after{z-index:2}
