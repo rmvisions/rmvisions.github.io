@@ -127,7 +127,7 @@
         var fade=t<.15?t/.15:1-(t-.15)/.85,glint=.5+.5*Math.sin(p.tw),a2=fade*glint;
         var rr=p.r*(1+t*.6);
         var g2=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rr*2.4);
-        var col=lt?"176,130,50":"255,214,130";
+        var onGold=!!f.b.closest(".site-header"),col=onGold?"255,255,240":"255,214,130";
         g2.addColorStop(0,"rgba(255,252,235,"+a2+")");g2.addColorStop(.35,"rgba("+col+","+a2*.8+")");g2.addColorStop(1,"rgba("+col+",0)");
         ctx.fillStyle=g2;ctx.beginPath();ctx.arc(p.x,p.y,rr*2.4,0,6.283);ctx.fill();
         if(p.star&&glint>.9) star(ctx,p.x,p.y,rr,a2*.9);
