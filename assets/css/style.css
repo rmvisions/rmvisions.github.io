@@ -473,3 +473,14 @@ body.nav-open .header-dust{opacity:0}
 @keyframes beatR{0%,100%{transform:rotate(-14deg) scale(1.04,1)}50%{transform:rotate(26deg) scale(.86,.92)}}
 .angel-turn img:not(.ar-lw):not(.ar-rw):not(.ar-body){display:none}
 @media (prefers-reduced-motion:reduce){.ar-lw,.ar-rw{animation:none}}
+
+/* ---------- Angel v6: armoured angel, rig ---------- */
+.angel-rig{aspect-ratio:900/518}
+.angel-rig img,.angel-rig .ar-body{filter:none}
+.angel-rig .ar-body{filter:drop-shadow(0 0 18px rgba(255,215,140,.35))}
+.ar-lw{transform-origin:42.4% 37.3%;animation:beatL2 1.25s cubic-bezier(.45,0,.55,1) infinite}
+.ar-rw{transform-origin:54.8% 38.2%;animation:beatR2 1.25s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes beatL2{0%,100%{transform:rotate(10deg) scale(1.03,1.02)}50%{transform:rotate(-22deg) scale(.88,.86)}}
+@keyframes beatR2{0%,100%{transform:rotate(-10deg) scale(1.03,1.02)}50%{transform:rotate(22deg) scale(.88,.86)}}
+.angel-path{width:clamp(300px,40vw,620px)}
+@media (max-width:640px){.angel-path{width:88vw}}
