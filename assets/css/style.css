@@ -493,3 +493,5 @@ body.nav-open .header-dust{opacity:0}
 @media (max-width:1120px) and (min-width:961px){.header-emblem{display:none}}
 @media (max-width:960px){.header-emblem{height:54px}}
 @media (max-width:360px){.header-emblem{height:36px}}
+.pager button.pg-arrow{font-size:20px;line-height:1;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.pager button:disabled{opacity:.35;cursor:default}

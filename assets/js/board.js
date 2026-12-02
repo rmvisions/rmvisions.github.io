@@ -3,21 +3,23 @@
   var root=document.getElementById("board-app"); if(!root) return;
   var listEl=document.getElementById("board-list"),pager=document.getElementById("board-pager"),view=document.getElementById("board-view"),listWrap=document.getElementById("board-listwrap");
   var tabs=root.querySelectorAll(".tabs button"),q=document.getElementById("board-q");
-  var posts=[],cat="all",term="",page=1,PER=10;
+  var posts=[],cat="all",term="",page=1,PER=6;
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function filtered(){return posts.filter(function(p){return (cat==="all"||p.category===cat)&&(!term||(p.title+" "+p.body).toLowerCase().indexOf(term)>-1)})}
   function render(){
-    var rows=filtered(),pins=rows.filter(function(p){return p.pinned}),rest=rows.filter(function(p){return !p.pinned});
-    var pages=Math.max(1,Math.ceil(rest.length/PER)); if(page>pages)page=pages;
-    var slice=rest.slice((page-1)*PER,page*PER);
+    var all=filtered(),rows=all.filter(function(p){return p.pinned}).concat(all.filter(function(p){return !p.pinned}));
+    var pages=Math.max(1,Math.ceil(rows.length/PER)); if(page>pages)page=pages;
+    var slice=rows.slice((page-1)*PER,page*PER);
     if(!rows.length){listEl.innerHTML='<tr><td colspan="4" class="empty">검색 결과가 없습니다.</td></tr>';pager.innerHTML="";return}
     var html="";
-    (page===1?pins:[]).concat(slice).forEach(function(p){
+    slice.forEach(function(p){
       html+='<tr class="'+(p.pinned?"pin":"")+'"><td class="no">'+(p.pinned?"공지":p.id)+'</td><td class="ttl"><a href="#post-'+p.id+'"><span class="cat">'+esc(p.category)+'</span>'+esc(p.title)+'</a></td><td class="dt">'+esc(p.date)+'</td><td class="vw">'+(p.views||0)+'</td></tr>';
     });
     listEl.innerHTML=html;
-    var ph="";for(var i=1;i<=pages;i++)ph+='<button type="button" class="'+(i===page?"on":"")+'" data-p="'+i+'">'+i+'</button>';
-    pager.innerHTML=pages>1?ph:"";
+    var ph='<button type="button" class="pg-arrow" data-p="'+Math.max(1,page-1)+'"'+(page===1?' disabled':'')+' aria-label="이전 페이지">&lsaquo;</button>';
+    for(var i=1;i<=pages;i++)ph+='<button type="button" class="'+(i===page?"on":"")+'" data-p="'+i+'"'+(i===page?' aria-current="page"':'')+'>'+i+'</button>';
+    ph+='<button type="button" class="pg-arrow" data-p="'+Math.min(pages,page+1)+'"'+(page===pages?' disabled':'')+' aria-label="다음 페이지">&rsaquo;</button>';
+    pager.innerHTML=ph;
   }
   function show(id){
     var p=posts.filter(function(x){return String(x.id)===String(id)})[0];
@@ -29,7 +31,7 @@
   function route(){var m=location.hash.match(/^#post-(\d+)/);if(m)show(m[1]);else{view.hidden=true;listWrap.hidden=false}}
   tabs.forEach(function(b){b.addEventListener("click",function(){tabs.forEach(function(x){x.classList.remove("on")});b.classList.add("on");cat=b.dataset.cat;page=1;if(location.hash)history.replaceState(null,"",location.pathname);route();render()})});
   document.getElementById("board-search").addEventListener("submit",function(e){e.preventDefault();term=q.value.trim().toLowerCase();page=1;render()});
-  pager.addEventListener("click",function(e){var b=e.target.closest("button");if(b){page=+b.dataset.p;render()}});
+  pager.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&!b.disabled){page=+b.dataset.p;render();listWrap.scrollIntoView({behavior:"smooth",block:"start"})}});
   window.addEventListener("hashchange",route);
   fetch("assets/data/board.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
     posts=d.posts.sort(function(a,b){return b.id-a.id});render();route();
