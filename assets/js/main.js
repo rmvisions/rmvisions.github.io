@@ -78,3 +78,63 @@
     location.href="mailto:"+form.dataset.to+"?subject="+encodeURIComponent("[RM VISION 문의] "+f.get("topic"))+"&body="+encodeURIComponent(body);
   })}
 })();
+
+// Gold dust: sparkling gold particles rising from the RM VISION logo and dispersing like mist
+(function(){
+  "use strict";
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var brands=[].slice.call(document.querySelectorAll(".brand"));
+  if(!brands.length||!document.createElement("canvas").getContext) return;
+  var fx=brands.map(function(b){
+    var c=document.createElement("canvas");c.className="gold-dust";c.setAttribute("aria-hidden","true");b.insertBefore(c,b.firstChild);
+    return {b:b,c:c,ctx:c.getContext("2d"),ps:[],mist:[],w:0,h:0,dpr:1,acc:0};
+  });
+  function size(f){
+    f.dpr=Math.min(window.devicePixelRatio||1,2);f.w=f.c.clientWidth;f.h=f.c.clientHeight;
+    f.c.width=f.w*f.dpr;f.c.height=f.h*f.dpr;f.ctx.setTransform(f.dpr,0,0,f.dpr,0,0);
+  }
+  function src(f){ // emission box = the logo itself, in canvas coords
+    var cr=f.c.getBoundingClientRect(),br=f.b.getBoundingClientRect();
+    return {x:br.left-cr.left,y:br.top-cr.top,w:br.width,h:br.height};
+  }
+  function light(){return false}
+  function spawn(f,s){
+    var x=s.x+Math.random()*s.w,y=s.y+s.h*(0.55+Math.random()*0.45);
+    var big=Math.random()<0.06;
+    f.ps.push({x:x,y:y,vx:(Math.random()-.5)*.25,vy:-(.15+Math.random()*.45),r:big?1+Math.random()*.8:.3+Math.random()*.7,
+      life:0,max:90+Math.random()*130,tw:Math.random()*6.28,tws:.08+Math.random()*.18,star:big,hue:38+Math.random()*14});
+    if(Math.random()<0.18) f.mist.push({x:x,y:y,r:6+Math.random()*10,vx:(Math.random()-.5)*.2,vy:-(.08+Math.random()*.15),life:0,max:160+Math.random()*120});
+  }
+  function star(ctx,x,y,r,a){
+    ctx.save();ctx.globalAlpha=a;ctx.strokeStyle="rgba(255,250,225,1)";ctx.lineWidth=.6;
+    ctx.beginPath();ctx.moveTo(x-r*5,y);ctx.lineTo(x+r*5,y);ctx.moveTo(x,y-r*5);ctx.lineTo(x,y+r*5);ctx.stroke();
+    ctx.lineWidth=.4;ctx.beginPath();ctx.moveTo(x-r*2,y-r*2);ctx.lineTo(x+r*2,y+r*2);ctx.moveTo(x+r*2,y-r*2);ctx.lineTo(x-r*2,y+r*2);ctx.stroke();ctx.restore();
+  }
+  function frame(){
+    fx.forEach(function(f){
+      if(!f.w) size(f);
+      var ctx=f.ctx,s=src(f),lt=light(f);
+      ctx.clearRect(0,0,f.w,f.h);
+      f.acc+=s.w/200; while(f.acc>1){spawn(f,s);f.acc--}
+      ctx.globalCompositeOperation=lt?"source-over":"lighter";
+      for(var i=f.mist.length-1;i>=0;i--){var m=f.mist[i];m.life++;m.x+=m.vx;m.y+=m.vy;m.r+=.08;
+        var k=m.life/m.max;if(k>=1){f.mist.splice(i,1);continue}
+        var a=Math.sin(Math.PI*k)*.09,g=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.r);
+        g.addColorStop(0,"rgba(240,205,130,"+a+")");g.addColorStop(1,"rgba(240,205,130,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,6.283);ctx.fill()}
+      for(var j=f.ps.length-1;j>=0;j--){var p=f.ps[j];p.life++;
+        p.vx+=(Math.random()-.5)*.03;p.vy*=.995;p.x+=p.vx+Math.sin((p.life+p.tw*20)/28)*.12;p.y+=p.vy;p.tw+=p.tws;
+        var t=p.life/p.max;if(t>=1||p.y<-4){f.ps.splice(j,1);continue}
+        var fade=t<.15?t/.15:1-(t-.15)/.85,glint=.5+.5*Math.sin(p.tw),a2=fade*glint;
+        var rr=p.r*(1+t*.6);
+        var g2=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rr*2.4);
+        var col=lt?"176,130,50":"255,214,130";
+        g2.addColorStop(0,"rgba(255,252,235,"+a2+")");g2.addColorStop(.35,"rgba("+col+","+a2*.8+")");g2.addColorStop(1,"rgba("+col+",0)");
+        ctx.fillStyle=g2;ctx.beginPath();ctx.arc(p.x,p.y,rr*2.4,0,6.283);ctx.fill();
+        if(p.star&&glint>.9) star(ctx,p.x,p.y,rr,a2*.9);
+      }
+    });
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize",function(){fx.forEach(function(f){f.w=0})});
+  if(!reduce) requestAnimationFrame(frame);
+})();
