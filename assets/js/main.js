@@ -255,3 +255,28 @@
     var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(Math.abs(box.clientWidth-W)>2){build();t0=-1e9}},200)});
   };
 })();
+
+// Faint golden angel watermark flying beneath the header, wings flapping
+(function(){
+  "use strict";
+  if(document.querySelector(".angel-wm")) return;
+  var wing='<path d="M100 60 C84 40 56 16 14 14 C30 24 38 30 42 35 C26 34 14 38 4 46 C22 47 34 50 42 53 C28 56 18 63 10 72 C30 68 46 67 58 69 C46 73 38 79 32 88 C52 82 70 78 84 74 C92 71 98 66 100 62 Z"/>'+
+    '<path d="M100 61 C86 50 70 42 50 38 M98 64 C82 58 64 56 46 58 M96 67 C82 66 68 68 56 72" fill="none" stroke="rgba(120,80,15,.35)" stroke-width="1.2"/>';
+  var svg='<svg viewBox="0 0 200 170" aria-hidden="true"><defs>'+
+    '<linearGradient id="agold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e6bf5c"/><stop offset="1" stop-color="#a8781f"/></linearGradient>'+
+    '<radialGradient id="aglow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>'+
+    '<circle cx="100" cy="80" r="80" fill="url(#aglow)"/>'+
+    '<g fill="url(#agold)">'+
+      '<g class="aw aw-back">'+wing+'</g>'+
+      '<g transform="rotate(18 100 80)">'+
+        '<ellipse cx="100" cy="27" rx="12" ry="3.6" fill="none" stroke="#f6dc95" stroke-width="2"/>'+
+        '<circle cx="100" cy="41" r="9"/>'+
+        '<path d="M93 52 C88 72 84 98 76 132 C92 124 106 138 126 126 C116 100 112 72 107 52 C103 50 97 50 93 52 Z"/>'+
+        '<path d="M106 56 C118 62 126 66 134 64" fill="none" stroke="url(#agold)" stroke-width="5" stroke-linecap="round"/>'+
+      '</g>'+
+      '<g class="aw aw-front">'+wing+'</g>'+
+    '</g></svg>';
+  var el=document.createElement("div");el.className="angel-wm";el.setAttribute("aria-hidden","true");
+  el.innerHTML='<div class="angel-path"><div class="angel-bob">'+svg+'</div></div>';
+  document.body.appendChild(el);
+})();
