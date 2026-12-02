@@ -264,10 +264,11 @@
   el.innerHTML='<div class="angel-path"><div class="angel-turn"><div class="angel-rig">'+
     '<img class="ar-lw" src="assets/img/michael-lw.webp" alt="" decoding="async">'+
     '<img class="ar-rw" src="assets/img/michael-rw.webp" alt="" decoding="async">'+
-    '<img class="ar-body" src="assets/img/michael-body.webp" alt="" decoding="async"></div></div></div>';
+    '<canvas class="ar-cloth" width="900" height="518"></canvas>'+
+    '<img class="ar-body" src="assets/img/michael-upper.webp" alt="" decoding="async"></div></div></div>';
   document.body.appendChild(el);
   var path=el.querySelector(".angel-path"),turn=el.querySelector(".angel-turn");
-  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){path.style.transform="translate(55vw,0) scale(.8)";return}
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){path.style.transform="translate(55vw,0) scale(.8)";el.querySelector(".ar-body").src="assets/img/michael-body.webp";return}
   var t0=0,face=1,lastX=null;
   // sum of incommensurate sines = smooth but never-repeating, irregular path
   function n(t,a,b,c,p){return (Math.sin(t*a+p)+.6*Math.sin(t*b+p*2.3)+.35*Math.sin(t*c+p*.7))/1.95}
@@ -282,5 +283,21 @@
     turn.style.transform="rotate("+tilt.toFixed(2)+"deg) scaleX("+(face>=0?Math.max(.15,face):Math.min(-.15,face)).toFixed(3)+")";
     requestAnimationFrame(step);
   }
+  // garments flutter: the lower cloth layer is redrawn in thin strips with travelling waves (stronger toward the hem)
+  var cc=el.querySelector(".ar-cloth"),cx=cc.getContext("2d"),ci=new Image(),tmp=document.createElement("canvas"),tx=tmp.getContext("2d");
+  tmp.width=900;tmp.height=518;ci.src="assets/img/michael-cloth.webp";
+  var WAIST=280;
+  function cloth(now){
+    if(ci.complete&&ci.naturalWidth){var s=now/1000;tx.clearRect(0,0,900,518);
+      for(var y=WAIST-10;y<518;y+=2){var k=Math.max(0,(y-WAIST)/(518-WAIST)),amp=k*k*16+k*3;
+        var dx=Math.sin(y*.045-s*4.2)*amp+Math.sin(y*.11-s*6.3)*amp*.35;tx.drawImage(ci,0,y,900,2,dx,y,900,2)}
+      tx.drawImage(ci,0,0,900,WAIST-10,0,0,900,WAIST-10);
+      cx.clearRect(0,0,900,518);
+      for(var x=0;x<900;x+=2){var side=Math.min(1,Math.abs(x-450)/260),a2=side*side*12;
+        var dy=Math.sin(x*.05+s*4.8)*a2+Math.sin(x*.13+s*7.1)*a2*.3;cx.drawImage(tmp,x,0,2,518,x,dy,2,518)}
+    }
+    requestAnimationFrame(cloth);
+  }
+  requestAnimationFrame(cloth);
   requestAnimationFrame(step);
 })();
