@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게시판 | RM VISION</title>
+<meta name="description" content="RM VISION 공지사항, 뉴스, 리스크관리 인사이트">
+<meta property="og:title" content="게시판 | RM VISION">
+<meta property="og:description" content="RM VISION 공지사항, 뉴스, 리스크관리 인사이트">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#060f1e">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="RM VISION 홈"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.2"/><path d="M8 30 L16 21 L22 25 L32 10" stroke="#b0905a" stroke-width="1.6"/><circle cx="32" cy="10" r="2.2" fill="#b0905a"/><path d="M8 33 H32" stroke="currentColor" stroke-width="1"/></svg><span class="brand-name">RM VISION<small>RISK MANAGEMENT</small></span></a>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="ceo.html">대표 인사말</a><a href="about.html">회사연혁·조직</a><a href="methodology.html">분석방법론</a><a href="packages.html">패키지</a><a href="ai.html">인공지능</a><a href="board.html" aria-current="page">게시판</a>
+      <a class="nav-cta" href="index.html#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <span class="eyebrow">Newsroom</span>
+  <h1 class="rv">게시판</h1>
+  <p class="rv d1">RM VISION의 소식과 금융 리스크관리에 관한 인사이트를 전해 드립니다.</p>
+  <div class="crumbs"><a href="index.html">HOME</a><span>/</span><span>게시판</span></div>
+</div></section>
+
+<section class="section"><div class="wrap" id="board-app">
+  <div id="board-listwrap">
+    <div class="board-tools">
+      <div class="tabs" role="tablist"><button type="button" class="on" data-cat="all">전체</button><button type="button" data-cat="공지">공지</button><button type="button" data-cat="뉴스">뉴스</button><button type="button" data-cat="인사이트">인사이트</button></div>
+      <form class="search" id="board-search" role="search"><input id="board-q" type="search" placeholder="검색어를 입력하세요" aria-label="게시글 검색"><button type="submit" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5.5"/><path d="M11 11l4 4"/></svg></button></form>
+    </div>
+    <table class="board"><thead><tr><th class="no">번호</th><th>제목</th><th class="dt">작성일</th><th class="vw">조회</th></tr></thead><tbody id="board-list"><tr><td colspan="4" class="empty">불러오는 중…</td></tr></tbody></table>
+    <div class="pager" id="board-pager"></div>
+  </div>
+  <div id="board-view" hidden></div>
+</div></section>
+<script src="assets/js/board.js"></script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.2"/><path d="M8 30 L16 21 L22 25 L32 10" stroke="#b0905a" stroke-width="1.6"/><circle cx="32" cy="10" r="2.2" fill="#b0905a"/><path d="M8 33 H32" stroke="currentColor" stroke-width="1"/></svg><span class="brand-name">RM VISION<small>RISK MANAGEMENT</small></span></a>
+        <p>금융기관의 신용리스크·ALM·자본관리를 위한 정량 분석 방법론과 시스템을 제공하는 리스크관리 전문 컨설팅 기업입니다.</p>
+      </div>
+      <div><h5>Company</h5><ul><li><a href="ceo.html">대표 인사말</a></li><li><a href="about.html">회사연혁</a></li><li><a href="about.html#org">조직구조</a></li></ul></div>
+      <div><h5>Solutions</h5><ul><li><a href="methodology.html">분석방법론</a></li><li><a href="packages.html">패키지</a></li><li><a href="ai.html">인공지능</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="board.html">게시판</a></li><li><a href="index.html#contact">프로젝트 문의</a></li><li><a href="mailto:contact@rmvision.co.kr">contact@rmvision.co.kr</a></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <span>RM VISION Co., Ltd. · 서울특별시 (주소 입력 예정) · 사업자등록번호 000-00-00000</span>
+      <span>© <span id="yr">2026</span> RM VISION. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

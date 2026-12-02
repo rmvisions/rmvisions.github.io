@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분석방법론 | RM VISION</title>
+<meta name="description" content="CreditMetrics 신용리스크, ALM, RBC/K-ICS, CSA Rehypothecation 분석방법론">
+<meta property="og:title" content="분석방법론 | RM VISION">
+<meta property="og:description" content="CreditMetrics 신용리스크, ALM, RBC/K-ICS, CSA Rehypothecation 분석방법론">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#060f1e">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="RM VISION 홈"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.2"/><path d="M8 30 L16 21 L22 25 L32 10" stroke="#b0905a" stroke-width="1.6"/><circle cx="32" cy="10" r="2.2" fill="#b0905a"/><path d="M8 33 H32" stroke="currentColor" stroke-width="1"/></svg><span class="brand-name">RM VISION<small>RISK MANAGEMENT</small></span></a>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="ceo.html">대표 인사말</a><a href="about.html">회사연혁·조직</a><a href="methodology.html" aria-current="page">분석방법론</a><a href="packages.html">패키지</a><a href="ai.html">인공지능</a><a href="board.html">게시판</a>
+      <a class="nav-cta" href="index.html#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <span class="eyebrow">Methodology</span>
+  <h1 class="rv">분석방법론</h1>
+  <p class="rv d1">검증된 글로벌 프레임워크와 국내 금융시장에 대한 깊은 이해. RM VISION 방법론의 기반입니다.</p>
+  <div class="crumbs"><a href="index.html">HOME</a><span>/</span><span>분석방법론</span></div>
+</div></section>
+
+<div class="subnav"><div class="wrap"><a href="#credit" class="on">신용리스크 · CreditMetrics</a><a href="#alm">ALM 리스크</a><a href="#rbc">RBC · K-ICS</a><a href="#csa">CSA Rehypothecation</a></div></div>
+
+<section class="method" id="credit"><div class="wrap method-grid">
+  <div>
+    <span class="eyebrow dk">01 · Credit Risk</span>
+    <h2 class="rv">CreditMetrics 기반<br>포트폴리오 신용리스크</h2>
+    <p class="lead rv d1">부도 여부만 보는 방식에서 벗어나 신용등급의 변화가 포트폴리오 가치에 미치는 영향까지 측정합니다. 차주 간 자산 상관관계를 반영하여 집중리스크와 분산효과를 정량화합니다.</p>
+    <div class="formula rv d2"><span class="c">Credit VaR</span>CVaR<sub>α</sub> = E[V] − q<sub>1−α</sub>(V)</div>
+    <div class="formula rv d2" style="margin-top:2px"><span class="c">Asset Return Factor Model</span>r<sub>i</sub> = Σ<sub>k</sub> w<sub>ik</sub>·F<sub>k</sub> + √(1−R²<sub>i</sub>)·ε<sub>i</sub></div>
+  </div>
+  <div>
+    <ol class="steps rv">
+      <li><div><h4>익스포저 및 회수율 산정</h4><p>대출, 채권, 파생상품의 신용 익스포저를 산정하고 담보와 선순위 구조를 반영한 부도시 회수율(LGD) 분포를 설정합니다.</p></div></li>
+      <li><div><h4>등급전이행렬 추정</h4><p>내부 및 외부 신용등급 이력을 활용해 1년 등급전이행렬을 추정하고, 등급별 신용스프레드로 시점별 가치를 재평가합니다.</p></div></li>
+      <li><div><h4>자산 상관관계 모델링</h4><p>업종·국가별 주가지수 팩터 모형으로 차주 간 자산수익률 상관관계를 추정하여 동시 부도 및 동시 등급하락 가능성을 반영합니다.</p></div></li>
+      <li><div><h4>몬테카를로 시뮬레이션</h4><p>상관된 자산수익률 시나리오를 대량 생성하고 등급 임계값과 비교하여 포트폴리오 가치 분포를 도출합니다.</p></div></li>
+      <li><div><h4>리스크 측정 및 배분</h4><p>Credit VaR, Expected Shortfall, 한계 기여도(Marginal Contribution)를 산출하여 한도관리와 자본배분에 활용합니다.</p></div></li>
+    </ol>
+    <div class="chart-card rv"><div class="table-scroll"><table class="matrix"><thead><tr><th></th><th>AAA</th><th>AA</th><th>A</th><th>BBB</th><th>BB</th><th>B</th><th>CCC</th><th>D</th></tr></thead><tbody><tr><th>AAA</th><td class="d">90.81</td><td class="">8.33</td><td class="">0.68</td><td class="">0.06</td><td class="">0.12</td><td class="">0.00</td><td class="">0.00</td><td class="">0.00</td></tr><tr><th>AA</th><td class="">0.70</td><td class="d">90.65</td><td class="">7.79</td><td class="">0.64</td><td class="">0.06</td><td class="">0.14</td><td class="">0.02</td><td class="">0.00</td></tr><tr><th>A</th><td class="">0.09</td><td class="">2.27</td><td class="d">91.05</td><td class="">5.52</td><td class="">0.74</td><td class="">0.26</td><td class="">0.01</td><td class="">0.06</td></tr><tr><th>BBB</th><td class="">0.02</td><td class="">0.33</td><td class="">5.95</td><td class="d">86.93</td><td class="">5.30</td><td class="">1.17</td><td class="">0.12</td><td class="">0.18</td></tr><tr><th>BB</th><td class="">0.03</td><td class="">0.14</td><td class="">0.67</td><td class="">7.73</td><td class="d">80.53</td><td class="">8.84</td><td class="">1.00</td><td class="">1.06</td></tr><tr><th>B</th><td class="">0.00</td><td class="">0.11</td><td class="">0.24</td><td class="">0.43</td><td class="">6.48</td><td class="d">83.46</td><td class="">4.07</td><td class="">5.20</td></tr><tr><th>CCC</th><td class="">0.22</td><td class="">0.00</td><td class="">0.22</td><td class="">1.30</td><td class="">2.38</td><td class="">11.24</td><td class="d">64.86</td><td class="">19.79</td></tr></tbody></table></div><div class="cap">1년 신용등급 전이행렬 예시 (%) · 행: 기초 등급, 열: 1년 후 등급. 설명용 예시 수치입니다.</div></div>
+  </div>
+</div></section>
+
+<section class="method" id="alm"><div class="wrap method-grid">
+  <div>
+    <span class="eyebrow dk">02 · ALM</span>
+    <h2 class="rv">자산·부채 종합관리<br>ALM 리스크</h2>
+    <p class="lead rv d1">금리 변화가 순이자이익(NII)과 순자산의 경제적 가치(EVE)에 미치는 영향을 함께 측정합니다. 만기 불일치와 유동성 리스크를 통합적으로 관리하여 수익성과 안정성의 균형을 찾습니다.</p>
+    <div class="formula rv d2"><span class="c">Duration Gap</span>D<sub>GAP</sub> = D<sub>A</sub> − (L / A)·D<sub>L</sub></div>
+    <div class="formula rv d2" style="margin-top:2px"><span class="c">ΔEVE</span>ΔEVE ≈ −D<sub>GAP</sub> · A · Δy / (1+y)</div>
+  </div>
+  <div>
+    <ol class="steps rv">
+      <li><div><h4>현금흐름 생성</h4><p>상품별 계약 조건과 조기상환·예금 이탈 등 행동모형을 반영하여 자산과 부채의 미래 현금흐름을 생성합니다.</p></div></li>
+      <li><div><h4>금리 갭 · 듀레이션 분석</h4><p>만기구간별 금리 재조정 갭과 Key Rate Duration을 산출하여 금리 곡선 변화에 대한 민감도를 파악합니다.</p></div></li>
+      <li><div><h4>EVE · NII 시나리오 분석</h4><p>평행이동, 스티프닝, 플래트닝 등 표준 및 내부 시나리오별 경제적 가치와 이익 변동을 측정합니다(IRRBB 대응).</p></div></li>
+      <li><div><h4>유동성 리스크</h4><p>LCR·NSFR 및 만기별 유동성 갭을 분석하고 스트레스 상황의 자금조달 여력을 평가합니다.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="method" id="rbc"><div class="wrap method-grid">
+  <div>
+    <span class="eyebrow dk">03 · Capital</span>
+    <h2 class="rv">보험사 지급여력<br>RBC · K-ICS</h2>
+    <p class="lead rv d1">보험사의 리스크를 보험, 금리, 신용, 시장, 운영 리스크로 구분하여 요구자본을 산출합니다. RBC에서 시가평가 기반 K-ICS로의 전환에 따른 자본관리 과제를 함께 해결합니다.</p>
+    <div class="formula rv d2"><span class="c">Solvency Ratio</span>지급여력비율 = 가용자본 / 요구자본 × 100</div>
+    <div class="formula rv d2" style="margin-top:2px"><span class="c">Diversified Requirement</span>SCR = √( Σ<sub>i</sub>Σ<sub>j</sub> ρ<sub>ij</sub>·SCR<sub>i</sub>·SCR<sub>j</sub> )</div>
+  </div>
+  <div>
+    <ol class="steps rv">
+      <li><div><h4>리스크별 요구자본 산출</h4><p>보험·금리·신용·시장·운영 리스크 모듈별 충격 시나리오를 적용하여 요구자본을 산출합니다.</p></div></li>
+      <li><div><h4>상관계수 기반 통합</h4><p>리스크 간 상관계수 행렬로 분산효과를 반영한 총 요구자본을 계산합니다.</p></div></li>
+      <li><div><h4>신용리스크 정교화</h4><p>CreditMetrics 경험을 바탕으로 거래상대방·자산 신용리스크의 익스포저와 위험계수 적용을 정교하게 관리합니다.</p></div></li>
+      <li><div><h4>자본관리 전략</h4><p>자산배분, 재보험, 금리 헤지 전략이 지급여력비율에 미치는 영향을 시뮬레이션하여 의사결정을 지원합니다.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="method" id="csa" style="border-bottom:0"><div class="wrap method-grid">
+  <div>
+    <span class="eyebrow dk">04 · Collateral</span>
+    <h2 class="rv">Reverse Repo<br>CSA Rehypothecation</h2>
+    <p class="lead rv d1">Reverse Repo로 수취한 담보를 재사용(Rehypothecation)할 때 발생하는 상대방 리스크와 유동성 리스크를 관리합니다. ISDA CSA 조건을 데이터화하여 담보 흐름 전체를 추적합니다.</p>
+    <div class="formula rv d2"><span class="c">Margin Call</span>Call = max(0, MTM − Threshold − Collateral) ≥ MTA</div>
+    <div class="formula rv d2" style="margin-top:2px"><span class="c">Collateral Value</span>Value<sub>adj</sub> = Σ<sub>k</sub> MV<sub>k</sub> · (1 − h<sub>k</sub>)</div>
+  </div>
+  <div>
+    <ol class="steps rv">
+      <li><div><h4>CSA 계약 조건 관리</h4><p>임계금액(Threshold), 최소이전금액(MTA), 적격담보, 헤어컷, 재사용 허용 여부 등 계약 조건을 구조화합니다.</p></div></li>
+      <li><div><h4>담보 평가 및 마진콜</h4><p>거래와 담보를 일일 시가평가하고 헤어컷을 적용하여 마진콜 금액과 반환 의무를 자동 산출합니다.</p></div></li>
+      <li><div><h4>재사용 체인 추적</h4><p>수취 담보의 재담보 제공 경로를 추적하여 재사용 한도와 담보 반환 요구에 대한 대응 능력을 모니터링합니다.</p></div></li>
+      <li><div><h4>스트레스 · 유동성 분석</h4><p>시장 충격 시 담보가치 하락과 추가 마진콜에 따른 유동성 소요를 시뮬레이션합니다.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.2"/><path d="M8 30 L16 21 L22 25 L32 10" stroke="#b0905a" stroke-width="1.6"/><circle cx="32" cy="10" r="2.2" fill="#b0905a"/><path d="M8 33 H32" stroke="currentColor" stroke-width="1"/></svg><span class="brand-name">RM VISION<small>RISK MANAGEMENT</small></span></a>
+        <p>금융기관의 신용리스크·ALM·자본관리를 위한 정량 분석 방법론과 시스템을 제공하는 리스크관리 전문 컨설팅 기업입니다.</p>
+      </div>
+      <div><h5>Company</h5><ul><li><a href="ceo.html">대표 인사말</a></li><li><a href="about.html">회사연혁</a></li><li><a href="about.html#org">조직구조</a></li></ul></div>
+      <div><h5>Solutions</h5><ul><li><a href="methodology.html">분석방법론</a></li><li><a href="packages.html">패키지</a></li><li><a href="ai.html">인공지능</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="board.html">게시판</a></li><li><a href="index.html#contact">프로젝트 문의</a></li><li><a href="mailto:contact@rmvision.co.kr">contact@rmvision.co.kr</a></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <span>RM VISION Co., Ltd. · 서울특별시 (주소 입력 예정) · 사업자등록번호 000-00-00000</span>
+      <span>© <span id="yr">2026</span> RM VISION. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
