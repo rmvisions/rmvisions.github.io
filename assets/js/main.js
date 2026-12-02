@@ -256,27 +256,52 @@
   };
 })();
 
-// Faint golden angel watermark flying beneath the header, wings flapping
+// Golden angel flying back and forth just beneath the header, large 3D-shaded wings flapping
 (function(){
   "use strict";
   if(document.querySelector(".angel-wm")) return;
-  var wing='<path d="M100 60 C84 40 56 16 14 14 C30 24 38 30 42 35 C26 34 14 38 4 46 C22 47 34 50 42 53 C28 56 18 63 10 72 C30 68 46 67 58 69 C46 73 38 79 32 88 C52 82 70 78 84 74 C92 71 98 66 100 62 Z"/>'+
-    '<path d="M100 61 C86 50 70 42 50 38 M98 64 C82 58 64 56 46 58 M96 67 C82 66 68 68 56 72" fill="none" stroke="rgba(120,80,15,.35)" stroke-width="1.2"/>';
-  var svg='<svg viewBox="0 0 200 170" aria-hidden="true"><defs>'+
-    '<linearGradient id="agold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e6bf5c"/><stop offset="1" stop-color="#a8781f"/></linearGradient>'+
-    '<radialGradient id="aglow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>'+
-    '<circle cx="100" cy="80" r="80" fill="url(#aglow)"/>'+
-    '<g fill="url(#agold)">'+
-      '<g class="aw aw-back">'+wing+'</g>'+
-      '<g transform="rotate(18 100 80)">'+
-        '<ellipse cx="100" cy="27" rx="12" ry="3.6" fill="none" stroke="#f6dc95" stroke-width="2"/>'+
-        '<circle cx="100" cy="41" r="9"/>'+
-        '<path d="M93 52 C88 72 84 98 76 132 C92 124 106 138 126 126 C116 100 112 72 107 52 C103 50 97 50 93 52 Z"/>'+
-        '<path d="M106 56 C118 62 126 66 134 64" fill="none" stroke="url(#agold)" stroke-width="5" stroke-linecap="round"/>'+
-      '</g>'+
-      '<g class="aw aw-front">'+wing+'</g>'+
-    '</g></svg>';
+  // one wing = three rows of feathers (primaries, secondaries, coverts), each shaded separately for depth
+  function feathers(n,len,spread,base,grad){
+    var o="";for(var k=0;k<n;k++){var a=(-8-k*spread)*Math.PI/180,l=len*(1-k*.035),w=15+k*.9;
+      var x2=100-Math.cos(a)*l,y2=64+Math.sin(a)*l,cx=100-Math.cos(a)*l*.55,cy=64+Math.sin(a)*l*.55;
+      var nx=Math.sin(a)*w,ny=Math.cos(a)*w;
+      o+='<path fill="url(#'+grad+')" d="M'+base[0]+' '+base[1]+' Q'+(cx+nx).toFixed(1)+' '+(cy+ny).toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1)+' Q'+(cx-nx*.9).toFixed(1)+' '+(cy-ny*.9).toFixed(1)+' '+base[0]+' '+(base[1]+4)+' Z"/>';}
+    return o;}
+  function wing(id){return '<g class="aw '+id+'">'+
+      feathers(10,112,8,[100,62],"fp")+feathers(8,76,9.5,[100,62],"fs")+feathers(6,44,12,[100,62],"fc")+
+      '<path d="M100 60 C88 52 74 48 60 50" fill="none" stroke="rgba(255,250,225,.75)" stroke-width="1.6" stroke-linecap="round"/></g>';}
+  var svg='<svg viewBox="-30 -50 240 230" aria-hidden="true"><defs>'+
+    '<linearGradient id="fp" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset=".5" stop-color="#e2b54c"/><stop offset="1" stop-color="#8c5e12"/></linearGradient>'+
+    '<linearGradient id="fs" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8dc"/><stop offset=".55" stop-color="#eec766"/><stop offset="1" stop-color="#a8761c"/></linearGradient>'+
+    '<linearGradient id="fc" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f0cf78"/></linearGradient>'+
+    '<radialGradient id="ab" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff9e0"/><stop offset=".45" stop-color="#ecc35e"/><stop offset="1" stop-color="#8a5c12"/></radialGradient>'+
+    '<radialGradient id="ag"><stop offset="0" stop-color="#ffeaa8" stop-opacity=".6"/><stop offset="1" stop-color="#ffeaa8" stop-opacity="0"/></radialGradient></defs>'+
+    '<circle cx="100" cy="80" r="95" fill="url(#ag)"/>'+
+    '<g class="aw-back-wrap">'+wing("aw-back")+'</g>'+
+    '<g transform="rotate(16 100 80)">'+
+      '<ellipse cx="100" cy="25" rx="13" ry="4" fill="none" stroke="#fff0b8" stroke-width="2.4"/>'+
+      '<circle cx="100" cy="41" r="10" fill="url(#ab)"/>'+
+      '<path fill="url(#ab)" d="M92 53 C87 74 82 100 72 136 C90 128 108 144 130 130 C118 102 113 74 108 53 C103 50 97 50 92 53 Z"/>'+
+      '<path d="M97 60 C95 85 92 110 88 134 M103 60 C106 84 110 108 116 130" fill="none" stroke="rgba(120,80,15,.35)" stroke-width="1.1"/>'+
+      '<path d="M106 57 C118 63 127 66 136 63" fill="none" stroke="url(#ab)" stroke-width="5.5" stroke-linecap="round"/>'+
+    '</g>'+wing("aw-front")+'</svg>';
   var el=document.createElement("div");el.className="angel-wm";el.setAttribute("aria-hidden","true");
-  el.innerHTML='<div class="angel-path"><div class="angel-bob">'+svg+'</div></div>';
+  el.innerHTML='<div class="angel-path"><div class="angel-turn"><div class="angel-bob">'+svg+'</div></div></div>';
   document.body.appendChild(el);
+  var path=el.querySelector(".angel-path"),turn=el.querySelector(".angel-turn");
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){path.style.transform="translate(60vw,0)";return}
+  var t0=0,PERIOD=60000; // one full left->right->left round trip
+  function step(now){
+    if(!t0)t0=now;var t=((now-t0)%PERIOD)/PERIOD,W=window.innerWidth,aw=path.offsetWidth;
+    var u=t<.5?t*2:2-t*2;                       // ping-pong 0..1..0
+    var e=u*u*(3-2*u);                          // ease at the turns
+    var x=-aw*.15+e*(W-aw*.7),y=-30+Math.sin(t*Math.PI*6)*18+Math.sin(t*Math.PI*2)*10;
+    var dir=Math.cos(t*Math.PI*2)*-1;           // -1 heading right, +1 heading left, crosses 0 at the turns
+    var sx=Math.max(-1,Math.min(1,-dir*2.2));     // flips through 0 => looks like a 3D turn
+    var sc=.95+.25*Math.sin(t*Math.PI*8);       // grows and shrinks while flying
+    path.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) scale("+sc.toFixed(3)+")";
+    turn.style.transform="perspective(600px) rotateY("+(sx>=0?0:180)+"deg) scaleX("+Math.max(.08,Math.abs(sx)).toFixed(3)+")";
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 })();

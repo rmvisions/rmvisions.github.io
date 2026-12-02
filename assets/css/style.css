@@ -434,3 +434,16 @@ body.nav-open .header-dust{opacity:0}
 @media (max-width:640px){.angel-wm{opacity:.26;height:46vh}}
 @media (prefers-reduced-motion:reduce){.angel-path{animation:none;transform:translate(60vw,6vh)}.aw-front,.aw-back,.angel-bob{animation:none}}
 @media print{.angel-wm{display:none}}
+
+/* ---------- Angel v3: just under the header, back-and-forth, 3D wings ---------- */
+.angel-wm{top:56px;height:min(56vh,520px);opacity:.34}
+.angel-path{animation:none!important;width:clamp(300px,36vw,520px);transform-origin:50% 40%}
+.angel-turn{transform-style:preserve-3d}
+.angel-wm svg{animation:none!important;filter:drop-shadow(0 6px 10px rgba(120,80,10,.35)) drop-shadow(0 0 14px rgba(255,220,140,.55))}
+.aw{transform-origin:100px 62px;transform-box:view-box}
+.aw-front{animation:flap3dF 1.7s ease-in-out infinite}
+.aw-back-wrap{opacity:.62;transform:translate(12px,-8px);transform-box:view-box}
+.aw-back{animation:flap3dB 1.7s ease-in-out infinite}
+@keyframes flap3dF{0%,100%{transform:rotate(-10deg) scaleY(1)}45%{transform:rotate(34deg) scaleY(.38)}55%{transform:rotate(36deg) scaleY(.34)}}
+@keyframes flap3dB{0%,100%{transform:rotate(-34deg) scaleY(.95)}45%{transform:rotate(4deg) scaleY(.4)}55%{transform:rotate(6deg) scaleY(.36)}}
+@media (max-width:640px){.angel-wm{opacity:.28;height:44vh}.angel-path{width:80vw}}
