@@ -262,9 +262,9 @@
   if(document.querySelector(".angel-wm")) return;
   var el=document.createElement("div");el.className="angel-wm";el.setAttribute("aria-hidden","true");
   el.innerHTML='<div class="angel-path"><div class="angel-turn"><div class="angel-rig">'+
-    '<img class="ar-lw" src="assets/img/angel-lw.webp" alt="" decoding="async">'+
-    '<img class="ar-rw" src="assets/img/angel-rw.webp" alt="" decoding="async">'+
-    '<img class="ar-body" src="assets/img/angel-body.webp" alt="" decoding="async"></div></div></div>';
+    '<img class="ar-lw" src="assets/img/michael-lw.webp" alt="" decoding="async">'+
+    '<img class="ar-rw" src="assets/img/michael-rw.webp" alt="" decoding="async">'+
+    '<img class="ar-body" src="assets/img/michael-body.webp" alt="" decoding="async"></div></div></div>';
   document.body.appendChild(el);
   var path=el.querySelector(".angel-path"),turn=el.querySelector(".angel-turn");
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){path.style.transform="translate(55vw,0) scale(.8)";return}
