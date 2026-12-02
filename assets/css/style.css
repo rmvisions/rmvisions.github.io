@@ -384,3 +384,15 @@ p{margin:0 0 1em}
   body.nav-open .site-header .brand,body.nav-open .site-header .brand-name{color:#f3d375;-webkit-text-fill-color:#f3d375;text-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){.site-header{animation:none}}
+
+/* ---------- Viewport fit fixes ---------- */
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.site-footer,.site-header{overflow:hidden}
+.site-header .wrap{gap:16px}
+.brand{flex:0 0 auto;min-width:0}
+.nav a{white-space:nowrap}
+.menu-btn{flex:0 0 44px;margin-right:-10px}
+@media (max-width:1100px) and (min-width:961px){.nav{gap:18px}.nav a{font-size:13.5px}}
+@media (max-width:400px){.brand-name{font-size:19px;letter-spacing:.16em}.brand-mark{width:30px;height:30px}}
+@media (max-width:640px){.hero-bg{opacity:.4}}
