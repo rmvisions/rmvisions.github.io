@@ -454,3 +454,10 @@ body.nav-open .header-dust{opacity:0}
 .site-header .brand-mark{width:40px;height:40px}
 @media (max-width:640px){.site-header .brand-name{font-size:25px;letter-spacing:.1em}.site-header .brand-name small{font-size:9px;letter-spacing:.24em}.site-header .brand-mark{width:34px;height:34px}}
 @media (max-width:400px){.site-header .brand-name{font-size:22px;letter-spacing:.08em}.site-header .brand-name small{font-size:8.5px;letter-spacing:.2em}.site-header .brand-mark{width:30px;height:30px}.brand{gap:9px}}
+
+/* ---------- Angel v4: Charles's angel image ---------- */
+.angel-wm{top:56px;height:calc(100vh - 56px);opacity:.3}
+.angel-path{width:clamp(260px,32vw,480px);transform-origin:50% 50%}
+.angel-turn{transform-origin:50% 50%}
+.angel-turn img{width:100%;height:auto;display:block;filter:sepia(.25) saturate(1.15) drop-shadow(0 0 24px rgba(255,220,150,.35))}
+@media (max-width:640px){.angel-wm{opacity:.24}.angel-path{width:72vw}}

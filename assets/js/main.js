@@ -256,51 +256,27 @@
   };
 })();
 
-// Golden angel flying back and forth just beneath the header, large 3D-shaded wings flapping
+// Angel (from Charles's image) drifting irregularly beneath the header, growing and shrinking as it flies
 (function(){
   "use strict";
   if(document.querySelector(".angel-wm")) return;
-  // one wing = three rows of feathers (primaries, secondaries, coverts), each shaded separately for depth
-  function feathers(n,len,spread,base,grad){
-    var o="";for(var k=0;k<n;k++){var a=(-8-k*spread)*Math.PI/180,l=len*(1-k*.035),w=15+k*.9;
-      var x2=100-Math.cos(a)*l,y2=64+Math.sin(a)*l,cx=100-Math.cos(a)*l*.55,cy=64+Math.sin(a)*l*.55;
-      var nx=Math.sin(a)*w,ny=Math.cos(a)*w;
-      o+='<path fill="url(#'+grad+')" d="M'+base[0]+' '+base[1]+' Q'+(cx+nx).toFixed(1)+' '+(cy+ny).toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1)+' Q'+(cx-nx*.9).toFixed(1)+' '+(cy-ny*.9).toFixed(1)+' '+base[0]+' '+(base[1]+4)+' Z"/>';}
-    return o;}
-  function wing(id){return '<g class="aw '+id+'">'+
-      feathers(10,112,8,[100,62],"fp")+feathers(8,76,9.5,[100,62],"fs")+feathers(6,44,12,[100,62],"fc")+
-      '<path d="M100 60 C88 52 74 48 60 50" fill="none" stroke="rgba(255,250,225,.75)" stroke-width="1.6" stroke-linecap="round"/></g>';}
-  var svg='<svg viewBox="-30 -50 240 230" aria-hidden="true"><defs>'+
-    '<linearGradient id="fp" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset=".5" stop-color="#e2b54c"/><stop offset="1" stop-color="#8c5e12"/></linearGradient>'+
-    '<linearGradient id="fs" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8dc"/><stop offset=".55" stop-color="#eec766"/><stop offset="1" stop-color="#a8761c"/></linearGradient>'+
-    '<linearGradient id="fc" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f0cf78"/></linearGradient>'+
-    '<radialGradient id="ab" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff9e0"/><stop offset=".45" stop-color="#ecc35e"/><stop offset="1" stop-color="#8a5c12"/></radialGradient>'+
-    '<radialGradient id="ag"><stop offset="0" stop-color="#ffeaa8" stop-opacity=".6"/><stop offset="1" stop-color="#ffeaa8" stop-opacity="0"/></radialGradient></defs>'+
-    '<circle cx="100" cy="80" r="95" fill="url(#ag)"/>'+
-    '<g class="aw-back-wrap">'+wing("aw-back")+'</g>'+
-    '<g transform="rotate(16 100 80)">'+
-      '<ellipse cx="100" cy="25" rx="13" ry="4" fill="none" stroke="#fff0b8" stroke-width="2.4"/>'+
-      '<circle cx="100" cy="41" r="10" fill="url(#ab)"/>'+
-      '<path fill="url(#ab)" d="M92 53 C87 74 82 100 72 136 C90 128 108 144 130 130 C118 102 113 74 108 53 C103 50 97 50 92 53 Z"/>'+
-      '<path d="M97 60 C95 85 92 110 88 134 M103 60 C106 84 110 108 116 130" fill="none" stroke="rgba(120,80,15,.35)" stroke-width="1.1"/>'+
-      '<path d="M106 57 C118 63 127 66 136 63" fill="none" stroke="url(#ab)" stroke-width="5.5" stroke-linecap="round"/>'+
-    '</g>'+wing("aw-front")+'</svg>';
   var el=document.createElement("div");el.className="angel-wm";el.setAttribute("aria-hidden","true");
-  el.innerHTML='<div class="angel-path"><div class="angel-turn"><div class="angel-bob">'+svg+'</div></div></div>';
+  el.innerHTML='<div class="angel-path"><div class="angel-turn"><img src="assets/img/angel.webp" alt="" decoding="async"></div></div>';
   document.body.appendChild(el);
   var path=el.querySelector(".angel-path"),turn=el.querySelector(".angel-turn");
-  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){path.style.transform="translate(60vw,0)";return}
-  var t0=0,PERIOD=60000; // one full left->right->left round trip
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){path.style.transform="translate(55vw,0) scale(.8)";return}
+  var t0=0,face=1,lastX=null;
+  // sum of incommensurate sines = smooth but never-repeating, irregular path
+  function n(t,a,b,c,p){return (Math.sin(t*a+p)+.6*Math.sin(t*b+p*2.3)+.35*Math.sin(t*c+p*.7))/1.95}
   function step(now){
-    if(!t0)t0=now;var t=((now-t0)%PERIOD)/PERIOD,W=window.innerWidth,aw=path.offsetWidth;
-    var u=t<.5?t*2:2-t*2;                       // ping-pong 0..1..0
-    var e=u*u*(3-2*u);                          // ease at the turns
-    var x=-aw*.15+e*(W-aw*.7),y=-30+Math.sin(t*Math.PI*6)*18+Math.sin(t*Math.PI*2)*10;
-    var dir=Math.cos(t*Math.PI*2)*-1;           // -1 heading right, +1 heading left, crosses 0 at the turns
-    var sx=Math.max(-1,Math.min(1,-dir*2.2));     // flips through 0 => looks like a 3D turn
-    var sc=.95+.25*Math.sin(t*Math.PI*8);       // grows and shrinks while flying
-    path.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) scale("+sc.toFixed(3)+")";
-    turn.style.transform="perspective(600px) rotateY("+(sx>=0?0:180)+"deg) scaleX("+Math.max(.08,Math.abs(sx)).toFixed(3)+")";
+    if(!t0)t0=now;var t=(now-t0)/1000,W=window.innerWidth,Hh=el.clientHeight,aw=path.offsetWidth,ah=path.offsetHeight;
+    var x=(W-aw*.6)*(.5+.5*n(t,.061,.149,.311,0))-aw*.2;
+    var y=(Hh-ah*.55)*(.5+.5*n(t,.093,.207,.437,1.7))-ah*.25;
+    var sc=.5+.38*(.5+.5*n(t,.13,.29,.53,3.1));
+    if(lastX!==null){var vx=x-lastX;if(Math.abs(vx)>.15)face+=((vx>0?1:-1)-face)*.04}lastX=x;
+    var bob=Math.sin(t*1.9)*10,tilt=Math.sin(t*1.3)*4-face*3;
+    path.style.transform="translate("+x.toFixed(1)+"px,"+(y+bob).toFixed(1)+"px) scale("+sc.toFixed(3)+")";
+    turn.style.transform="rotate("+tilt.toFixed(2)+"deg) scaleX("+(face>=0?Math.max(.15,face):Math.min(-.15,face)).toFixed(3)+")";
     requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
