@@ -399,3 +399,8 @@ html,body{overflow-x:hidden;max-width:100%}
 .header-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .site-header .wrap{position:relative;z-index:1}
 body.nav-open .header-dust{opacity:0}
+.portrait.has-img{padding:0;background:#07090d;box-shadow:0 30px 60px -30px rgba(6,15,30,.6)}
+.portrait.has-img::before{display:none}
+.portrait.has-img img{width:100%;height:100%;object-fit:cover}
+.portrait.has-img::after{content:"";position:absolute;inset:14px;border:1px solid rgba(205,176,122,.55);pointer-events:none}
+.ceo-sign .n .en{font-family:var(--serif);font-size:16px;color:var(--gold);letter-spacing:.12em;margin-left:10px}
