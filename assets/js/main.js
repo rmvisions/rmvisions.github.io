@@ -261,7 +261,10 @@
   "use strict";
   if(document.querySelector(".angel-wm")) return;
   var el=document.createElement("div");el.className="angel-wm";el.setAttribute("aria-hidden","true");
-  el.innerHTML='<div class="angel-path"><div class="angel-turn"><img src="assets/img/angel.webp" alt="" decoding="async"></div></div>';
+  el.innerHTML='<div class="angel-path"><div class="angel-turn"><div class="angel-rig">'+
+    '<img class="ar-lw" src="assets/img/angel-lw.webp" alt="" decoding="async">'+
+    '<img class="ar-rw" src="assets/img/angel-rw.webp" alt="" decoding="async">'+
+    '<img class="ar-body" src="assets/img/angel-body.webp" alt="" decoding="async"></div></div></div>';
   document.body.appendChild(el);
   var path=el.querySelector(".angel-path"),turn=el.querySelector(".angel-turn");
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){path.style.transform="translate(55vw,0) scale(.8)";return}
@@ -274,7 +277,7 @@
     var y=(Hh-ah*.55)*(.5+.5*n(t,.093,.207,.437,1.7))-ah*.25;
     var sc=.5+.38*(.5+.5*n(t,.13,.29,.53,3.1));
     if(lastX!==null){var vx=x-lastX;if(Math.abs(vx)>.15)face+=((vx>0?1:-1)-face)*.04}lastX=x;
-    var bob=Math.sin(t*1.9)*10,tilt=Math.sin(t*1.3)*4-face*3;
+    var beat=Math.sin(t*Math.PI*2/1.15),bob=beat*14+Math.sin(t*.7)*8,tilt=Math.sin(t*1.3)*5-face*4+beat*1.5;
     path.style.transform="translate("+x.toFixed(1)+"px,"+(y+bob).toFixed(1)+"px) scale("+sc.toFixed(3)+")";
     turn.style.transform="rotate("+tilt.toFixed(2)+"deg) scaleX("+(face>=0?Math.max(.15,face):Math.min(-.15,face)).toFixed(3)+")";
     requestAnimationFrame(step);

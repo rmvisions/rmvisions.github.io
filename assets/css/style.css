@@ -461,3 +461,15 @@ body.nav-open .header-dust{opacity:0}
 .angel-turn{transform-origin:50% 50%}
 .angel-turn img{width:100%;height:auto;display:block;filter:sepia(.25) saturate(1.15) drop-shadow(0 0 24px rgba(255,220,150,.35))}
 @media (max-width:640px){.angel-wm{opacity:.24}.angel-path{width:72vw}}
+
+/* ---------- Angel v5: rigged wings ---------- */
+.angel-rig{position:relative;aspect-ratio:800/552;width:100%}
+.angel-rig img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:sepia(.2) saturate(1.15)}
+.angel-rig .ar-body{filter:sepia(.2) saturate(1.15) drop-shadow(0 0 22px rgba(255,220,150,.35))}
+/* pivots at the shoulders: left (33%,62%), right (71%,64%) */
+.ar-lw{transform-origin:34% 62%;animation:beatL 1.15s cubic-bezier(.45,0,.55,1) infinite}
+.ar-rw{transform-origin:70% 64%;animation:beatR 1.15s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes beatL{0%,100%{transform:rotate(14deg) scale(1.04,1)}50%{transform:rotate(-26deg) scale(.86,.92)}}
+@keyframes beatR{0%,100%{transform:rotate(-14deg) scale(1.04,1)}50%{transform:rotate(26deg) scale(.86,.92)}}
+.angel-turn img:not(.ar-lw):not(.ar-rw):not(.ar-body){display:none}
+@media (prefers-reduced-motion:reduce){.ar-lw,.ar-rw{animation:none}}
